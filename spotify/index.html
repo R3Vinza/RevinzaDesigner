@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sporty Music - RevinzaDesigner</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --spotify: #1db954;
+            --text: #f8fafc;
+            --soft: #94a3b8;
+            --border: rgba(0,0,0,.3);
+            --shadow: rgba(0,0,0,.3);
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f5f0;
+            --card: #ffffff;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --spotify: #1ed760;
+            --text: #1a1a1a;
+            --soft: #666666;
+            --border: rgba(0,0,0,.15);
+            --shadow: rgba(0,0,0,.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* CARDS GAYA DASHBOARD */
+        .card-upin {
+            background: var(--card);
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+        }
+
+        /* HEADER GAYA DASHBOARD */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--spotify), #191414);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(29,185,84,.3);
+        }
+
+        .brand-text h1 { font-size: 20px; font-weight: 800; }
+        .brand-text p { font-size: 12px; color: var(--soft); }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+            text-decoration: none;
+        }
+
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0,0,0,.3);
+            transition: .2s;
+        }
+
+        .theme-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 rgba(0,0,0,.3);
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0 15px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--spotify);
+        }
+
+        /* HERO PANEL DENGAN INPUT SEARCH */
+        .hero-box {
+            padding: 35px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--card), var(--bg));
+        }
+
+        .hero-box h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .hero-box p {
+            font-size: 14px;
+            color: var(--soft);
+            margin-bottom: 20px;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            padding: 16px 20px;
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .search-wrapper input:focus {
+            border-color: var(--spotify);
+        }
+
+        .search-btn {
+            border: 2px solid var(--border);
+            padding: 0 26px;
+            border-radius: 16px;
+            background: var(--spotify);
+            color: #000;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--shadow);
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        /* LOADING STATUS text */
+        .loading {
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            color: var(--spotify);
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        /* CORE GRID OUTPUT DATA */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD STYLE SINKRONISASI DASHBOARD */
+        .music-card {
+            overflow: hidden;
+            padding: 14px;
+        }
+
+        .thumb-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+
+        .thumb-wrapper img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .play-overlay {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--spotify);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(29,185,84,0.4);
+        }
+
+        .music-content {
+            padding: 14px 4px 4px 4px;
+        }
+
+        .music-content h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .meta-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tag-node {
+            background: var(--bg);
+            color: var(--soft);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 14px;
+            height: 36px;
+        }
+
+        /* ACTIONS BUTTONS INSIDE CARDS */
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            flex: 1;
+            border: 2px solid var(--border);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 4px 0 var(--shadow);
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-action:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .btn-download {
+            background: var(--spotify);
+            color: #000;
+        }
+
+        .btn-youtube {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* SHIMMER PLACEHOLDER EFFECT */
+        .shimmer-box {
+            height: 250px;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+        }
+
+        .shimmer-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 80%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+            animation: shine 1.2s infinite;
+        }
+
+        @keyframes shine { 100% { left: 200%; } }
+
+        /* EMPTY CONTAINER NOTICE */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--soft);
+            padding: 60px 20px;
+            background: var(--card);
+            border: 2px dashed var(--border);
+            border-radius: 24px;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: var(--spotify);
+            margin-bottom: 14px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        /* TOAST NOTIFIKASI GAYA DASHBOARD */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            z-index: 9999;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 20px var(--shadow);
+            animation: slideIn 0.3s ease-out;
+            text-align: center;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(-50%) translateY(0); opacity: 1; } to { transform: translateX(-50%) translateY(-20px); opacity: 0; } }
+
+        .footer {
+            text-align: center;
+            color: var(--soft);
+            margin-top: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .footer b { color: var(--spotify); }
+
+        @media(max-width: 768px) {
+            .search-wrapper { flex-direction: column; }
+            .search-btn { padding: 14px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-left">
+            <a href="/" class="action-btn" title="Kembali ke Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-brands fa-spotify"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>RevinzaDesigner</h1>
+                    <p>Sporty Music Player</p>
+                </div>
+            </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        
+        <div class="section-title"><i class="fa-solid fa-compact-disc"></i> Spotify Engine Search</div>
+
+        <div class="hero-box card-upin">
+            <h2>Spotify Search v2.0</h2>
+            <p>Cari, dengarkan, dan unduh trek audio musik favoritmu secara instan tanpa gangguan iklan.</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="query" placeholder="Ketik judul lagu, musisi, atau album di sini...">
+                <button class="search-btn" onclick="searchMusic()">
+                    <i class="fa-solid fa-magnifying-glass"></i> CARI LAGU
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i> Membuka gerbang database musik server...
+        </div>
+
+        <div class="grid" id="result">
+            <div class="empty-state">
+                <i class="fa-solid fa-music"></i>
+                <h3>Belum Ada Trek Lagu</h3>
+                <p>Silakan masukkan kata kunci judul musik di atas untuk memulai pencarian database online.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Powered By <b>RevinzaDesigner</b>  
+        </div>
+    </div>
+
+    <script>
+        const result = document.getElementById("result");
+        const loading = document.getElementById("loading");
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+
+        async function searchMusic(){
+            const query = document.getElementById("query").value.trim();
+
+            if(!query){
+                showNotification("Isi judul lagu terlebih dahulu!", "⚠️");
+                return;
+            }
+
+            result.innerHTML = "";
+            loading.style.display = "block";
+
+            // Buat Skeleton Loader Shimmer Sinkron Dashboard
+            for(let i = 1; i <= 8; i++){
+                const shimmerCard = document.createElement("div");
+                shimmerCard.className = "music-card card-upin";
+                shimmerCard.innerHTML = `
+                    <div class="shimmer-box"></div>
+                    <div style="padding: 14px 4px 0;"><div style="height:16px; background:var(--bg); border-radius:4px; width:70%; margin-bottom:10px;"></div><div style="height:12px; background:var(--bg); border-radius:4px; width:40%;"></div></div>
+                `;
+                result.appendChild(shimmerCard);
+            }
+
+            try {
+                let cardsHtml = "";
+                
+                // Melakukan looping hit pencarian data sebanyak 8 kali sesuai data struktur lama
+                for(let i = 1; i <= 8; i++){
+                    const res = await fetch(`https://api.ikyyxd.my.id/search/spotify?query=${encodeURIComponent(query)}`);
+                    const data = await res.json();
+                    const music = data.result;
+
+                    if (!data.status || !music) continue;
+
+                    cardsHtml += `
+                    <div class="music-card card-upin">
+                        <div class="thumb-wrapper">
+                            <img src="${music.thumbnail || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=500'}" alt="Cover">
+                            <div class="play-overlay">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="music-content">
+                            <h3>${music.title || 'Unknown Title'}</h3>
+                            <div class="meta-tags">
+                                <div class="tag-node">
+                                    <i class="fa-regular fa-clock"></i> ${Math.floor((music.duration || 0) / 60)} Menit
+                                </div>
+                                <div class="tag-node">
+                                    <i class="fa-solid fa-bolt"></i> ${music.audio?.quality || 'HQ'}
+                                </div>
+                            </div>
+                            <audio controls src="${music.audio?.url || ''}"></audio>
+                            <div class="card-actions">
+                                <button class="btn-action btn-download" onclick="downloadMusic('${music.audio?.url}')">
+                                    <i class="fa-solid fa-circle-down"></i> Unduh
+                                </button>
+                                <button class="btn-action btn-youtube" onclick="window.open('${music.source}', '_blank')">
+                                    <i class="fa-brands fa-youtube"></i> M-Source
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                if(cardsHtml === "") {
+                    throw new Error("Empty response");
+                }
+
+                result.innerHTML = cardsHtml;
+                showNotification("Musik berhasil dimuat!", "🎵");
+
+            } catch(err) {
+                result.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-face-sad-tear" style="color: #ef4444;"></i>
+                    <h3>Gagal Memuat Lagu</h3>
+                    <p>Terjadi kegagalan komunikasi data dengan endpoint API server atau link rusak.</p>
+                </div>`;
+                showNotification("Gagal memuat musik.", "❌");
+            }
+
+            loading.style.display = "none";
+        }
+
+        function downloadMusic(url){
+            if(!url || url === 'undefined') {
+                showNotification("Tautan unduhan tidak tersedia!", "⚠️");
+                return;
+            }
+            showNotification("Mengunduh berkas audio...", "📥");
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "music.webm";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Custom Toast Notification Engine
+        function showNotification(message, icon = "🚀") {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<span>${icon}</span> ${message}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        // Dark Light Theme Sync Engine
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+    </script>
+</body>
+</html>

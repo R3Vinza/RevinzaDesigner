@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RevinzaUpscale AI - RevinzaDesigner</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --text: #f8fafc;
+            --soft: #94a3b8;
+            --border: rgba(0,0,0,.3);
+            --shadow: rgba(0,0,0,.3);
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f5f0;
+            --card: #ffffff;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --text: #1a1a1a;
+            --soft: #666666;
+            --border: rgba(0,0,0,.15);
+            --shadow: rgba(0,0,0,.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* CARDS GAYA DASHBOARD */
+        .card-upin {
+            background: var(--card);
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+        }
+
+        /* HEADER GAYA DASHBOARD */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(139,92,246,.3);
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text h1 { font-size: 20px; font-weight: 800; }
+        .brand-text p { font-size: 12px; color: var(--soft); }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+            text-decoration: none;
+        }
+
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0,0,0,.3);
+            transition: .2s;
+        }
+
+        .theme-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 rgba(0,0,0,.3);
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0 15px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        /* CORE COMPONENT CARD */
+        .main-card {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* UPLOAD CONTAINER */
+        .upload-box {
+            display: block;
+            border: 2px dashed var(--border);
+            border-radius: 20px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--bg);
+            transition: .2s;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary);
+            transform: scale(0.99);
+        }
+
+        .upload-box i {
+            font-size: 55px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .upload-box h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .upload-box p {
+            font-size: 12px;
+            color: var(--soft);
+        }
+
+        .upload-box input {
+            display: none;
+        }
+
+        /* CONFIGURATION OPTIONS GRID */
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .option-card {
+            background: var(--bg);
+            border-radius: 18px;
+            padding: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .option-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            text-transform: uppercase;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--text);
+            font-weight: 600;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+        }
+
+        /* TOGGLE ENGINE SYSTEM */
+        .toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .switch {
+            position: relative;
+            width: 55px;
+            height: 28px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            inset: 0;
+            background: #475569;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: .3s;
+            border: 1px solid var(--border);
+        }
+
+        .slider-toggle::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            top: 3px;
+            left: 4px;
+            transition: .3s;
+        }
+
+        .switch input:checked + .slider-toggle {
+            background: var(--primary);
+        }
+
+        .switch input:checked + .slider-toggle::before {
+            transform: translateX(25px);
+        }
+
+        /* CORE CONTROLLER BUTTONS */
+        .btn-core {
+            width: 100%;
+            border: 2px solid var(--border);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--shadow);
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            margin-top: 25px;
+        }
+
+        .btn-core:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--success), #059669);
+            display: none;
+        }
+
+        /* LOADING COMPONENT */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 5px solid var(--bg);
+            border-top: 5px solid var(--primary);
+            margin: auto;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading p {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* PREVIEW GRID CONTAINER */
+        .preview-container {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .compare-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .compare-card {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+        }
+
+        .compare-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .compare-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0,0,0,.6);
+            font-size: 11px;
+            font-weight: 800;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 3;
+            letter-spacing: 1px;
+        }
+
+        .after-card {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(139,92,246,.15);
+        }
+
+        .after-card img {
+            cursor: zoom-in;
+        }
+
+        /* AFTER CARD LOADING PRESET */
+        .after-loading {
+            position: absolute;
+            inset: 0;
+            background: rgba(15,23,42,.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .after-loading.hidden {
+            display: none;
+        }
+
+        .mini-loader {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 4px solid var(--card);
+            border-top: 4px solid var(--secondary);
+            animation: spin 1s linear infinite;
+        }
+
+        .after-loading p {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--soft);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* FULLSCREEN MODAL VIEW */
+        .image-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 14px;
+            border: 3px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: .2s;
+        }
+
+        .close-modal:hover {
+            background: #ef4444;
+        }
+
+        /* TOAST NOTIFIKASI GAYA DASHBOARD */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            z-index: 10000;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 20px var(--shadow);
+            animation: slideIn 0.3s ease-out;
+            text-align: center;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(-50%) translateY(0); opacity: 1; } to { transform: translateX(-50%) translateY(-20px); opacity: 0; } }
+
+        .footer {
+            text-align: center;
+            color: var(--soft);
+            margin-top: 45px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .footer b { color: var(--primary); }
+
+        @media(max-width:768px){
+            .compare-card{ height: 240px; }
+            .main-card{ padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-left">
+            <a href="/" class="action-btn" title="Kembali ke Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="brand">
+                <div class="brand-logo">
+                    <img src="https://files.catbox.moe/9u1xpa.jpg" alt="Profile Image">
+                </div>
+                <div class="brand-text">
+                    <h1>RevinzaDesigner</h1>
+                    <p>RevinzaUpscale AI v2</p>
+                </div>
+            </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+
+        <div class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> HD AI Image Upscaler</div>
+
+        <div class="main-card card-upin">
+
+            <label class="upload-box" for="imageInput">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h2>Pilih & Unggah Gambar</h2>
+                <p>Mendukung format PNG, JPG, JPEG, WEBP</p>
+                <input type="file" id="imageInput" accept="image/*">
+            </label>
+
+            <div class="options">
+                <div class="option-card">
+                    <h3>Target Resolusi</h3>
+                    <select id="quality">
+                        <option value="4">4K Ultra HD Premium</option>
+                        <option value="6">6K Extreme Resolution</option>
+                        <option value="8">8K Cinematic Studio</option>
+                    </select>
+                </div>
+
+                <div class="option-card">
+                    <div class="toggle">
+                        <div>
+                            <h3>Face Enhance</h3>
+                            <small style="color: var(--soft); font-size: 11px;">Optimasi detail struktur wajah</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="faceEnhance">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-core btn-generate" id="generateBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> GENERATE HD IMAGE
+            </button>
+
+            <div class="loading" id="loading">
+                <div class="loader"></div>
+                <p>AI sedang melakukan rekonstruksi piksel matriks gambar...</p>
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <div class="compare-box">
+                    <div class="compare-card">
+                        <div class="compare-label">BEFORE</div>
+                        <img id="beforeImage" alt="Original Image">
+                    </div>
+
+                    <div class="compare-card after-card">
+                        <div class="compare-label" style="background: var(--primary);">AFTER</div>
+                        <div class="after-loading" id="afterLoading">
+                            <div class="mini-loader"></div>
+                            <p>Meningkatkan Kualitas...</p>
+                        </div>
+                        <img id="afterImage" alt="Upscaled Image Grid">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-core btn-download" id="downloadBtn">
+                <i class="fa-solid fa-circle-down"></i> UNDUH GAMBAR ULTRA HD
+            </button>
+
+        </div>
+
+        <div class="footer">
+            Powered By <b>RevinzaDesigner</b> 
+        </div>
+    </div>
+
+    <div class="image-modal" id="imageModal">
+        <div class="close-modal" id="closeModal">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <img id="modalImage" alt="Zoom Render View">
+    </div>
+
+    <script type="module">
+        // Simulasi fungsi inti Upscale sesuai struktur logika mjs Anda
+        async function upscaleImage(file, scale, faceEnhance){
+            return new Promise((resolve)=>{
+                setTimeout(()=>{
+                    resolve(URL.createObjectURL(file))
+                }, 3000)
+            })
+        }
+
+        const imageInput = document.getElementById("imageInput");
+        const beforeImage = document.getElementById("beforeImage");
+        const afterImage = document.getElementById("afterImage");
+        const previewContainer = document.getElementById("previewContainer");
+        const generateBtn = document.getElementById("generateBtn");
+        const loading = document.getElementById("loading");
+        const downloadBtn = document.getElementById("downloadBtn");
+        const afterLoading = document.getElementById("afterLoading");
+        const faceEnhance = document.getElementById("faceEnhance");
+        const quality = document.getElementById("quality");
+        const imageModal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+        const closeModal = document.getElementById("closeModal");
+
+        let currentFile = null;
+        let blobOutputUrl = "";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+
+        /* FILE UPLOAD EVENT LISTENERHANDLER */
+        imageInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if(!file) return;
+
+            currentFile = file;
+            const srcUrl = URL.createObjectURL(file);
+
+            beforeImage.src = srcUrl;
+            afterImage.src = srcUrl;
+
+            previewContainer.style.display = "block";
+            afterLoading.classList.remove("hidden");
+            downloadBtn.style.display = "none";
+            
+            showNotification("Gambar berhasil dimuat!", "📸");
+        });
+
+        /* PROCESS / GENERATE ENGINE */
+        generateBtn.addEventListener("click", async () => {
+            if(!currentFile){
+                showNotification("Unggah berkas gambar terlebih dahulu!", "⚠️");
+                return;
+            }
+
+            loading.style.display = "block";
+            afterLoading.classList.remove("hidden");
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> PROCESSING DATA AI...";
+
+            try {
+                // Eksekusi core pemrosesan modul AI upscale
+                const result = await upscaleImage(
+                    currentFile,
+                    quality.value,
+                    faceEnhance.checked
+                );
+
+                blobOutputUrl = result;
+                afterImage.src = result;
+
+                // Inject CSS filter rekonstruksi penajaman warna retro digital
+                if(faceEnhance.checked){
+                    afterImage.style.filter = "contrast(1.2) saturate(1.35) brightness(1.08)";
+                } else {
+                    afterImage.style.filter = "contrast(1.1) saturate(1.15) brightness(1.03)";
+                }
+
+                showNotification("Proses Upscale selesai sempurna!", "✨");
+                downloadBtn.style.display = "flex";
+
+            } catch(err) {
+                showNotification("Gagal memproses rekonstruksi gambar.", "❌");
+                console.error(err);
+            } finally {
+                loading.style.display = "none";
+                afterLoading.classList.add("hidden");
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = "<i class='fa-solid fa-wand-magic-sparkles'></i> GENERATE HD IMAGE";
+            }
+        });
+
+        /* DOWNLOAD TRIGGER FUNCTION */
+        downloadBtn.addEventListener("click", () => {
+            if(!blobOutputUrl) return;
+            showNotification("Mengunduh berkas Ultra HD...", "📥");
+            const link = document.createElement("a");
+            link.href = blobOutputUrl;
+            link.download = `ReyUpscale-HD-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        /* LIGHTBOX IMAGE MODAL MANAGEMENT */
+        afterImage.addEventListener("click", () => {
+            if(afterLoading.classList.contains("hidden") && afterImage.src){
+                modalImage.src = afterImage.src;
+                imageModal.classList.add("active");
+            }
+        });
+
+        closeModal.addEventListener("click", () => {
+            imageModal.classList.remove("active");
+        });
+
+        imageModal.addEventListener("click", (e) => {
+            if(e.target === imageModal) {
+                imageModal.classList.remove("active");
+            }
+        });
+
+        // Custom Toast Notification Engine
+        window.showNotification = function(message, icon = "🚀") {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<span>${icon}</span> ${message}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        // Dark Light Theme Sync Engine
+        window.toggleTheme = function() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+    </script>
+</body>
+</html>

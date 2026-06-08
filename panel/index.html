@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevinzaDesigner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #f8fafc;
+    --soft: #94a3b8;
+    --border: rgba(0,0,0,.3);
+    --shadow: rgba(0,0,0,.3);
+    --input-bg: rgba(255,255,255,.06);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --blue: #3b82f6;
+    --blue-dark: #1d4ed8;
+    --green: #22c55e;
+    --green-dark: #16a34a;
+}
+
+[data-theme="light"] {
+    --bg: #f5f5f0;
+    --card: #ffffff;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #1a1a1a;
+    --soft: #666666;
+    --border: rgba(0,0,0,.15);
+    --shadow: rgba(0,0,0,.15);
+    --input-bg: rgba(0,0,0,.04);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --blue: #3b82f6;
+    --blue-dark: #1d4ed8;
+    --green: #22c55e;
+    --green-dark: #16a34a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+    overflow-x: hidden;
+}
+
+/* TOAST NOTIFICATION */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 6px 0 var(--shadow), 0 10px 30px rgba(0,0,0,.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: toastSlide .3s ease, toastFade 3s ease 2s forwards;
+    pointer-events: auto;
+    min-width: 280px;
+}
+
+.toast.success { border-color: var(--success); }
+.toast.success i { color: var(--success); font-size: 20px; }
+.toast.error { border-color: var(--danger); }
+.toast.error i { color: var(--danger); font-size: 20px; }
+
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateY(-20px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastFade {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* BACKGROUND GLOW */
+.bg-glow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--blue);
+    top: -150px;
+    left: -150px;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: var(--primary);
+    bottom: -150px;
+    right: -150px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 2px solid var(--border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.back-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(59,130,246,.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text h1 { font-size: 18px; font-weight: 700; }
+.brand-text p { font-size: 11px; color: var(--soft); }
+
+.header-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.admin-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(34,197,94,.15);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    border: 2px solid var(--border);
+}
+
+.admin-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(59,130,246,.3);
+    border: 2px solid var(--border);
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.admin-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px rgba(59,130,246,.3);
+}
+
+.shop-btn {
+    display: none;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(139,92,246,.3);
+    border: 2px solid var(--border);
+    transition: .2s;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.shop-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px rgba(139,92,246,.3);
+}
+
+.logout-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: rgba(239,68,68,.15);
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    transition: .2s;
+}
+
+.logout-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,.3), 0 6px 15px rgba(0,0,0,.3);
+    transition: .2s;
+    flex-shrink: 0;
+}
+
+.theme-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.3);
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin: 24px 0 20px;
+    padding: 10px 0;
+}
+
+.hero .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin: 0 auto 10px;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(59,130,246,.3);
+    border: 2px solid var(--border);
+}
+
+.hero h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.hero p { font-size: 13px; color: var(--soft); line-height: 1.5; }
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 0 20px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-box {
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+}
+
+.stat-box:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.stat-box i {
+    font-size: 18px;
+    color: var(--blue);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.stat-box h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.stat-box p {
+    color: var(--soft);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* CARDS */
+.card-upin {
+    background: var(--card);
+    border-radius: 24px;
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+    transition: .2s;
+    overflow: hidden;
+}
+
+.card-upin:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+@media (min-width: 640px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.product-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    border-color: var(--blue);
+}
+
+.product-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.product-card .desc {
+    font-size: 12px;
+    color: var(--soft);
+    margin-bottom: 16px;
+}
+
+.product-card .price {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.product-card .price span {
+    font-size: 14px;
+    color: var(--soft);
+    font-weight: 600;
+}
+
+.product-features {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.product-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--soft);
+    border-bottom: 1px solid var(--border);
+}
+
+.product-features li:last-child { border-bottom: none; }
+
+.product-features li i {
+    color: var(--blue);
+    font-size: 14px;
+    width: 20px;
+    text-align: center;
+}
+
+.buy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    transition: .2s;
+    text-decoration: none;
+}
+
+.buy-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.buy-btn.telegram {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+}
+
+/* ADMIN PAGE */
+.admin-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.admin-card {
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+}
+
+.admin-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-header h2 i { color: var(--blue); }
+
+.admin-badge-sm {
+    padding: 6px 12px;
+    background: rgba(139,92,246,.15);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    border: 2px solid var(--border);
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--soft);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    outline: none;
+    border-radius: 14px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.05);
+    transition: .2s;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 10px rgba(59,130,246,.2), inset 0 2px 4px rgba(0,0,0,.05);
+}
+
+.form-group input::placeholder { color: var(--soft); opacity: .6; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+.save-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 20px rgba(59,130,246,.4);
+    border: 2px solid var(--border);
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.save-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px rgba(59,130,246,.3);
+}
+
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+    margin-top: 24px;
+}
+
+.table-container h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-container h3 i { color: var(--soft); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead {
+    background: var(--bg);
+}
+
+th {
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--soft);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--soft);
+}
+
+td.name { font-weight: 700; color: var(--text); }
+
+td.price { color: var(--blue); font-weight: 700; }
+
+td.contact { font-size: 12px; }
+
+td.action { text-align: center; }
+
+.delete-btn {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: rgba(239,68,68,.1);
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--shadow);
+    transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.delete-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+/* MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-content {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    position: relative;
+    animation: modalSlide .3s ease;
+}
+
+@keyframes modalSlide {
+    from { opacity: 0; transform: translateY(-20px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--input-bg);
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 3px 0 var(--shadow);
+    transition: .2s;
+}
+
+.modal-close:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.modal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(59,130,246,.3);
+    border: 2px solid var(--border);
+}
+
+.modal-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.modal-subtitle {
+    text-align: center;
+    font-size: 12px;
+    color: var(--soft);
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: var(--soft);
+    margin-top: 30px;
+    padding: 20px;
+    font-size: 12px;
+    border-top: 2px solid var(--border);
+}
+
+.footer i { color: var(--blue); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .header { flex-wrap: wrap; gap: 10px; }
+    .stats { margin: 0 16px 16px; }
+    .product-grid { gap: 12px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- BACKGROUND GLOW -->
+<div class="bg-glow">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-store"></i>
+            </div>
+            <div class="brand-text">
+                <h1>RevinzaDesigner</h1>
+                <p>Panel & Hosting</p>
+            </div>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="admin-badge" id="adminStatus">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>reycloud</span>
+        </div>
+        <button class="admin-btn" id="navAdminBtn" onclick="openLoginModal()">
+            <i class="fa-solid fa-lock"></i>
+            Admin
+        </button>
+        <button class="shop-btn" id="navShopBtn" onclick="switchPage('shop')">
+            <i class="fa-solid fa-shop"></i>
+            Toko
+        </button>
+        <button class="logout-btn" id="logoutBtn" onclick="logoutAdmin()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shopPage">
+    <div class="container">
+        <!-- HERO -->
+        <div class="hero">
+            <div class="icon"><i class="fa-solid fa-store"></i></div>
+            <h1>Pilihan Paket Panel & Hosting</h1>
+            <p>Pilih kapasitas produk yang sesuai dengan kebutuhan performamu.</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-box">
+                <i class="fa-solid fa-server"></i>
+                <h2>Panel</h2>
+                <p>Produk</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-bolt"></i>
+                <h2>Fast</h2>
+                <p>Deploy</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-headset"></i>
+                <h2>24/7</h2>
+                <p>Support</p>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="adminPage" style="display:none;">
+    <div class="admin-container">
+        <div class="hero">
+            <div class="icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h1>Admin Panel</h1>
+            <p>Kelola produk dan monitor penjualan.</p>
+        </div>
+
+        <div class="admin-card card-upin">
+            <div class="admin-header">
+                <h2><i class="fa-solid fa-plus-circle"></i> Tambah Produk Baru</h2>
+                <span class="admin-badge-sm">Admin Mode</span>
+            </div>
+
+            <form id="productForm" onsubmit="addProduct(event)">
+                <div class="form-group">
+                    <label>Nama Produk / Panel</label>
+                    <input type="text" id="pName" placeholder="Contoh: Panel 2 GB" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Harga (Rp)</label>
+                        <input type="text" id="pPrice" placeholder="Contoh: 10.000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi Singkat</label>
+                        <input type="text" id="pDesc" placeholder="Cocok untuk bot wa" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Detail Fitur 1</label>
+                        <input type="text" id="pCpu" placeholder="Contoh: 150% CPU" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Detail Fitur 2</label>
+                        <input type="text" id="pDisk" placeholder="Contoh: 10GB Storage NVMe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Username Telegram</label>
+                    <input type="text" id="pContact" placeholder="Contoh: ReVinzzaModss" required>
+                    <p style="font-size:11px; color:var(--soft); margin-top:4px;">
+                        *Masukkan username Telegram tanpa @ untuk link order otomatis
+                    </p>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-save"></i>
+                    Simpan & Publikasikan
+                </button>
+            </form>
+
+            <div class="table-container">
+                <h3><i class="fa-solid fa-list-check"></i> Kelola Produk</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Harga</th>
+                            <th>Telegram</th>
+                            <th style="text-align:center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeLoginModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-icon">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div class="modal-title">Login Admin Panel</div>
+        <div class="modal-subtitle">Verifikasi kredensial untuk masuk sistem</div>
+
+        <form id="loginForm" onsubmit="submitAdminLogin(event)">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="adminUser" placeholder="Masukkan username" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="adminPass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="save-btn" style="margin-top:8px;">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Masuk Sekarang
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <i class="fa-solid fa-code"></i> RevinzaDesigner
+</div>
+
+<script>
+
+const ALLOWED_USER = "reycloud";
+const ADMIN_PASSWORD = "190327";
+const TELEGRAM_USERNAME = "ReVinzzaModss";
+
+let isAdminLoggedIn = sessionStorage.getItem('admin_session') === 'true';
+
+const defaultProducts = [
+    {id: 1, name: "Panel 1 GB", price: "5.000", desc: "Cocok untuk bot ringan", cpu: "100% CPU", disk: "5GB Disk"},
+    {id: 2, name: "Panel 2 GB", price: "10.000", desc: "Paling populer untuk bot WA", cpu: "150% CPU", disk: "10GB Disk"},
+    {id: 3, name: "Panel Unlimited", price: "50.000", desc: "Tanpa batasan limit performa", cpu: "Unshared CPU", disk: "Unlimited Disk"}
+];
+
+let products = JSON.parse(localStorage.getItem('reycloud_products')) || defaultProducts;
+if (!localStorage.getItem('reycloud_products')) {
+    localStorage.setItem('reycloud_products', JSON.stringify(products));
+}
+
+// ==================== TOAST ====================
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+}
+
+// ==================== THEME ====================
+function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+}
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+}
+
+// ==================== MODAL ====================
+function openLoginModal() {
+    if (isAdminLoggedIn) {
+        switchPage('admin');
+        return;
+    }
+    document.getElementById('loginModal').classList.add('active');
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+    document.getElementById('loginForm').reset();
+}
+
+// ==================== LOGIN ====================
+function submitAdminLogin(event) {
+    event.preventDefault();
+    const userInp = document.getElementById('adminUser').value;
+    const passInp = document.getElementById('adminPass').value;
+
+    if (userInp !== ALLOWED_USER) {
+        showToast('Username salah!', 'error');
+        return;
+    }
+    if (passInp !== ADMIN_PASSWORD) {
+        showToast('Password salah!', 'error');
+        return;
+    }
+
+    isAdminLoggedIn = true;
+    sessionStorage.setItem('admin_session', 'true');
+    showToast('Login berhasil! Selamat datang admin.', 'success');
+    closeLoginModal();
+    switchPage('admin');
+}
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    sessionStorage.removeItem('admin_session');
+    showToast('Berhasil keluar dari mode Admin.', 'success');
+    switchPage('shop');
+}
+
+// ==================== PAGE SWITCH ====================
+function switchPage(page) {
+    const shopPage = document.getElementById('shopPage');
+    const adminPage = document.getElementById('adminPage');
+    const navAdminBtn = document.getElementById('navAdminBtn');
+    const navShopBtn = document.getElementById('navShopBtn');
+    const adminStatus = document.getElementById('adminStatus');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (page === 'admin' && isAdminLoggedIn) {
+        shopPage.style.display = 'none';
+        adminPage.style.display = 'block';
+        navAdminBtn.style.display = 'none';
+        navShopBtn.style.display = 'flex';
+        adminStatus.style.display = 'flex';
+        logoutBtn.style.display = 'flex';
+    } else {
+        shopPage.style.display = 'block';
+        adminPage.style.display = 'none';
+        navShopBtn.style.display = 'none';
+        
+        if (isAdminLoggedIn) {
+            navAdminBtn.style.display = 'flex';
+            adminStatus.style.display = 'flex';
+            logoutBtn.style.display = 'flex';
+        } else {
+            navAdminBtn.style.display = 'flex';
+            adminStatus.style.display = 'none';
+            logoutBtn.style.display = 'none';
+        }
+    }
+    renderData();
+    window.scrollTo(0, 0);
+}
+
+// ==================== GENERATE TELEGRAM ORDER URL ====================
+function generateTelegramOrderUrl(name, price) {
+    const textOrder = `Halo, saya mau order produk ini:\n\n◼️ *Nama:* ${name}\n◼️ *Harga:* Rp ${price}\n\nMohon segera diproses ya, terima kasih!`;
+    const encodedText = encodeURIComponent(textOrder);
+    return `https://t.me/${TELEGRAM_USERNAME}?text=${encodedText}`;
+}
+
+// ==================== RENDER ====================
+function renderData() {
+    const grid = document.getElementById('productGrid');
+    const tableBody = document.getElementById('adminTableBody');
+    
+    grid.innerHTML = '';
+    tableBody.innerHTML = '';
+
+    products.forEach(pkg => {
+        const targetUrl = generateTelegramOrderUrl(pkg.name, pkg.price);
+
+        // Product Card - SEMUA KE TELEGRAM
+        grid.innerHTML += `
+            <div class="product-card card-upin">
+                <div>
+                    <h3>${pkg.name}</h3>
+                    <p class="desc">${pkg.desc}</p>
+                    <div class="price">Rp ${pkg.price}<span>/bln</span></div>
+                    <ul class="product-features">
+                        <li><i class="fa-solid fa-microchip"></i> ${pkg.cpu}</li>
+                        <li><i class="fa-solid fa-database"></i> ${pkg.disk}</li>
+                    </ul>
+                </div>
+                <a href="${targetUrl}" target="_blank" class="buy-btn telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                    Order via Telegram
+                </a>
+            </div>
+        `;
+
+        // Admin Table
+        tableBody.innerHTML += `
+            <tr>
+                <td class="name">${pkg.name}</td>
+                <td class="price">Rp ${pkg.price}</td>
+                <td class="contact">@${TELEGRAM_USERNAME}</td>
+                <td class="action">
+                    <button class="delete-btn" onclick="deleteProduct(${pkg.id})">
+                        <i class="fa-solid fa-trash-can"></i> Hapus
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+// ==================== ADD PRODUCT ====================
+function addProduct(e) {
+    e.preventDefault();
+    if (!isAdminLoggedIn) {
+        showToast('Akses ilegal!', 'error');
+        return;
+    }
+    
+    const newProduct = {
+        id: Date.now(),
+        name: document.getElementById('pName').value,
+        price: document.getElementById('pPrice').value,
+        desc: document.getElementById('pDesc').value,
+        cpu: document.getElementById('pCpu').value,
+        disk: document.getElementById('pDisk').value
+    };
+
+    products.push(newProduct);
+    localStorage.setItem('reycloud_products', JSON.stringify(products));
+    
+    document.getElementById('productForm').reset();
+    showToast('Produk berhasil ditambahkan!', 'success');
+    renderData();
+}
+
+// ==================== DELETE PRODUCT ====================
+function deleteProduct(id) {
+    if (!isAdminLoggedIn) {
+        showToast('Akses ilegal!', 'error');
+        return;
+    }
+    if (confirm('Apakah kamu yakin ingin menghapus produk ini?')) {
+        products = products.filter(p => p.id !== id);
+        localStorage.setItem('reycloud_products', JSON.stringify(products));
+        renderData();
+        showToast('Produk berhasil dihapus!', 'success');
+    }
+}
+
+// INIT
+loadTheme();
+switchPage('shop');
+
+</script>
+
+</body>
+</html>

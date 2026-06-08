@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PP Couple Generator - RevinzaDesigner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #f8fafc;
+    --soft: #94a3b8;
+    --border: rgba(0,0,0,.3);
+    --shadow: rgba(0,0,0,.3);
+    --input-bg: rgba(255,255,255,.06);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+[data-theme="light"] {
+    --bg: #f5f5f0;
+    --card: #ffffff;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #1a1a1a;
+    --soft: #666666;
+    --border: rgba(0,0,0,.15);
+    --shadow: rgba(0,0,0,.15);
+    --input-bg: rgba(0,0,0,.04);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+    overflow-x: hidden;
+}
+
+/* TOAST NOTIFICATION */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 6px 0 var(--shadow), 0 10px 30px rgba(0,0,0,.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: toastSlide .3s ease, toastFade 3s ease 2s forwards;
+    pointer-events: auto;
+    min-width: 280px;
+}
+
+.toast.success { border-color: var(--success); }
+.toast.success i { color: var(--success); font-size: 20px; }
+.toast.error { border-color: var(--danger); }
+.toast.error i { color: var(--danger); font-size: 20px; }
+
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateY(-20px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastFade {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* BACKGROUND GLOW */
+.bg-glow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--ff-orange);
+    top: -150px;
+    left: -150px;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: var(--primary);
+    bottom: -150px;
+    right: -150px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: relative;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.back-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--ff-orange), var(--ff-orange-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255,152,0,.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text h1 { font-size: 18px; font-weight: 700; }
+.brand-text p { font-size: 11px; color: var(--soft); }
+
+.header-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,.3), 0 6px 15px rgba(0,0,0,.3);
+    transition: .2s;
+    flex-shrink: 0;
+}
+
+.theme-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.3);
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-bottom: 16px;
+    padding: 10px 0;
+}
+
+.hero .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--ff-orange), var(--ff-orange-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin: 0 auto 10px;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(255,152,0,.3);
+    border: 2px solid var(--border);
+}
+
+.hero h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.hero p { font-size: 13px; color: var(--soft); line-height: 1.5; }
+
+/* DASHBOARD CARD */
+.dashboard-card {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.stat-box {
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+}
+
+.stat-box:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.stat-box i {
+    font-size: 18px;
+    color: var(--ff-orange);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.stat-box h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ff-orange);
+}
+
+.stat-box p {
+    color: var(--soft);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* GENERATE BUTTON */
+.generate-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--ff-orange), var(--ff-orange-dark));
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 20px rgba(255,152,0,.4);
+    border: 2px solid var(--border);
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.generate-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px rgba(255,152,0,.3);
+}
+
+.generate-btn i { font-size: 16px; }
+.generate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* LOADING */
+.loading {
+    display: none;
+    margin-top: 12px;
+    text-align: center;
+    color: var(--ff-orange);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.loading i {
+    animation: spin 1s linear infinite;
+    margin-right: 6px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+@media (min-width: 600px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* CARD */
+.card-upin {
+    background: var(--card);
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+    overflow: hidden;
+}
+
+.card-upin:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--border);
+    background: #000;
+}
+
+.images img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: none;
+}
+
+/* SHIMMER */
+.shimmer {
+    width: 100%;
+    height: 160px;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,152,0,.15), transparent);
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    100% { left: 200%; }
+}
+
+.card-body {
+    padding: 12px;
+}
+
+.card-body h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.card-body p {
+    color: var(--soft);
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    flex: 1;
+    border: 2px solid var(--border);
+    padding: 10px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.btn.male { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.btn.female { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: var(--soft);
+    margin-top: 20px;
+    padding-bottom: 20px;
+    font-size: 12px;
+}
+
+.footer i { color: var(--ff-orange); }
+
+/* RESPONSIVE */
+@media (max-width: 400px) {
+    .stats { gap: 8px; }
+    .stat-box h2 { font-size: 16px; }
+    .gallery { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- BACKGROUND GLOW -->
+<div class="bg-glow">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="https://files.catbox.moe/9u1xpa.jpg" alt="Profile">
+            </div>
+            <div class="brand-text">
+                <h1>PP Couple</h1>
+                <p>Couple Generator</p>
+            </div>
+        </div>
+    </div>
+    <div class="header-right">
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="icon"><i class="fa-solid fa-heart"></i></div>
+        <h1>PP Couple Generator</h1>
+        <p>Generate 30 pasang PP couple anime sekaligus. Tinggal klik, lalu simpan favoritmu!</p>
+    </div>
+
+    <!-- DASHBOARD CARD -->
+    <div class="dashboard-card card-upin">
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-box">
+                <i class="fa-solid fa-images"></i>
+                <h2>30x</h2>
+                <p>Output</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-high-definition"></i>
+                <h2>HD</h2>
+                <p>Quality</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-bolt"></i>
+                <h2>FAST</h2>
+                <p>Generate</p>
+            </div>
+        </div>
+
+        <!-- BUTTON -->
+        <button class="generate-btn" id="generateBtn" onclick="generatePP()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Generate 30 PP Couple
+        </button>
+
+        <!-- LOADING -->
+        <div class="loading" id="loading">
+            <i class="fa-solid fa-spinner"></i>
+            Sedang menculik anime couple dari server...
+        </div>
+
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery" id="gallery"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <i class="fa-solid fa-code"></i> RevinzaDesigner
+    </div>
+
+</div>
+
+<script>
+
+// ==================== TOAST NOTIFICATION ====================
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 5000);
+}
+
+// ==================== THEME ====================
+function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+}
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    const html = document.documentElement;
+
+    html.setAttribute('data-theme', savedTheme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+}
+
+// ==================== GENERATE PP COUPLE ====================
+async function generatePP() {
+    const gallery = document.getElementById("gallery");
+    const loading = document.getElementById("loading");
+    const button = document.getElementById("generateBtn");
+
+    gallery.innerHTML = "";
+    loading.style.display = "block";
+    button.disabled = true;
+    button.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
+
+    showToast("Memulai batch pencarian 30 PP Couple...", "success");
+
+    for (let i = 1; i <= 30; i++) {
+        const card = document.createElement("div");
+        card.className = "card-upin";
+
+        card.innerHTML = `
+            <div class="images">
+                <div class="shimmer" id="male-shimmer-${i}"></div>
+                <div class="shimmer" id="female-shimmer-${i}"></div>
+                <img id="male-${i}" alt="Male PP ${i}">
+                <img id="female-${i}" alt="Female PP ${i}">
+            </div>
+            <div class="card-body">
+                <h3>PP Couple #${i}</h3>
+                <p>Matching avatar untuk profil sosial media.</p>
+                <div class="actions">
+                    <button class="btn male" onclick="downloadImage('male-${i}')">
+                        <i class="fa-solid fa-mars"></i> Cowok
+                    </button>
+                    <button class="btn female" onclick="downloadImage('female-${i}')">
+                        <i class="fa-solid fa-venus"></i> Cewek
+                    </button>
+                </div>
+            </div>
+        `;
+
+        gallery.appendChild(card);
+
+        try {
+            const res = await fetch("https://api.ikyyxd.my.id/random/ppcouple?apikey=kyzz");
+            const data = await res.json();
+
+            const male = data.result.cowo;
+            const female = data.result.cewe;
+
+            const maleImg = document.getElementById(`male-${i}`);
+            const femaleImg = document.getElementById(`female-${i}`);
+
+            maleImg.src = male;
+            femaleImg.src = female;
+
+            maleImg.onload = () => {
+                const shimmer = document.getElementById(`male-shimmer-${i}`);
+                if (shimmer) shimmer.remove();
+                maleImg.style.display = "block";
+                maleImg.setAttribute("data-url", male);
+            };
+
+            femaleImg.onload = () => {
+                const shimmer = document.getElementById(`female-shimmer-${i}`);
+                if (shimmer) shimmer.remove();
+                femaleImg.style.display = "block";
+                femaleImg.setAttribute("data-url", female);
+            };
+
+        } catch (err) {
+            const maleShimmer = document.getElementById(`male-shimmer-${i}`);
+            if (maleShimmer) {
+                maleShimmer.innerHTML = `<div style="height:100%; display:flex; justify-content:center; align-items:center; color:var(--soft); font-size:12px; font-weight:700;"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i> Error</div>`;
+            }
+        }
+    }
+
+    loading.style.display = "none";
+    button.disabled = false;
+    button.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Generate 30 PP Couple`;
+    showToast("30 Pasang PP Couple sukses dimuat!", "success");
+}
+
+// ==================== DOWNLOAD IMAGE ====================
+function downloadImage(id) {
+    const img = document.getElementById(id);
+    const url = img ? img.getAttribute("data-url") : null;
+
+    if (!url) {
+        showToast("Gambar belum siap, tunggu sebentar!", "error");
+        return;
+    }
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pp-couple-${id}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    showToast("Gambar berhasil di-download!", "success");
+}
+
+// INIT
+loadTheme();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pintersert - RevinzaDesigner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #f8fafc;
+    --soft: #94a3b8;
+    --border: rgba(0,0,0,.3);
+    --shadow: rgba(0,0,0,.3);
+    --input-bg: rgba(255,255,255,.06);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --pinterest-red: #e60023;
+}
+
+[data-theme="light"] {
+    --bg: #f5f5f0;
+    --card: #ffffff;
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --text: #1a1a1a;
+    --soft: #666666;
+    --border: rgba(0,0,0,.15);
+    --shadow: rgba(0,0,0,.15);
+    --input-bg: rgba(0,0,0,.04);
+    --ff-orange: #ff9800;
+    --ff-orange-dark: #f57c00;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --pinterest-red: #e60023;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+    overflow-x: hidden;
+}
+
+/* TOAST NOTIFICATION */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 6px 0 var(--shadow), 0 10px 30px rgba(0,0,0,.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: toastSlide .3s ease, toastFade 3s ease 2s forwards;
+    pointer-events: auto;
+    min-width: 280px;
+}
+
+.toast.success { border-color: var(--success); }
+.toast.success i { color: var(--success); font-size: 20px; }
+.toast.error { border-color: var(--danger); }
+.toast.error i { color: var(--danger); font-size: 20px; }
+
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateY(-20px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastFade {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* BACKGROUND GLOW */
+.bg-glow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--pinterest-red);
+    top: -150px;
+    left: -150px;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: var(--primary);
+    bottom: -150px;
+    right: -150px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 2px solid var(--border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.back-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--pinterest-red), #ad081b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(230,0,35,.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text h1 { font-size: 18px; font-weight: 700; }
+.brand-text p { font-size: 11px; color: var(--soft); }
+
+.header-center {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 16px;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    outline: none;
+    border-radius: 14px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.05);
+    transition: .2s;
+}
+
+.search-input:focus {
+    border-color: var(--pinterest-red);
+    box-shadow: 0 0 10px rgba(230,0,35,.2), inset 0 2px 4px rgba(0,0,0,.05);
+}
+
+.search-input::placeholder { color: var(--soft); opacity: .6; }
+
+.search-btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--pinterest-red), #ad081b);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(230,0,35,.3);
+    border: 2px solid var(--border);
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.search-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px rgba(230,0,35,.3);
+}
+
+.header-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,.3), 0 6px 15px rgba(0,0,0,.3);
+    transition: .2s;
+    flex-shrink: 0;
+}
+
+.theme-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.3);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin: 16px 0;
+    padding: 10px 20px;
+}
+
+.hero .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--pinterest-red), #ad081b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin: 0 auto 10px;
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(230,0,35,.3);
+    border: 2px solid var(--border);
+}
+
+.hero h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.hero p { font-size: 13px; color: var(--soft); line-height: 1.5; }
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 20px 16px;
+}
+
+.stat-box {
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+}
+
+.stat-box:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+}
+
+.stat-box i {
+    font-size: 18px;
+    color: var(--pinterest-red);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.stat-box h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pinterest-red);
+}
+
+.stat-box p {
+    color: var(--soft);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* LOADING */
+.loading {
+    display: none;
+    text-align: center;
+    padding: 50px;
+    color: var(--soft);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.loading i {
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+    color: var(--pinterest-red);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* GALLERY - PINTEREST STYLE */
+.gallery {
+    padding: 0 20px;
+    column-count: 5;
+    column-gap: 15px;
+}
+
+@media (max-width: 1200px) { .gallery { column-count: 4; } }
+@media (max-width: 900px) { .gallery { column-count: 3; } }
+@media (max-width: 600px) { .gallery { column-count: 2; } }
+
+.pin-card {
+    background: var(--card);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    break-inside: avoid;
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow), 0 6px 15px var(--shadow);
+    transition: .2s;
+}
+
+.pin-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--shadow), 0 10px 25px var(--shadow);
+}
+
+.pin-card img {
+    width: 100%;
+    display: block;
+    transition: filter 0.3s, transform 0.3s;
+}
+
+.pin-card:hover img {
+    filter: brightness(0.85);
+    transform: scale(1.02);
+}
+
+.pin-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.pin-card:hover .pin-overlay {
+    opacity: 1;
+}
+
+.pin-save-btn {
+    background: linear-gradient(135deg, var(--pinterest-red), #ad081b);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--shadow);
+    transition: .2s;
+}
+
+.pin-save-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.pin-share-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card);
+    width: 95%;
+    max-width: 900px;
+    height: 80vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+}
+
+@media (max-width: 768px) {
+    .modal-content { flex-direction: column; height: 90vh; overflow-y: auto; }
+}
+
+.modal-left {
+    flex: 1.3;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.modal-left img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.modal-right {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-group { display: flex; gap: 10px; align-items: center; }
+
+.btn-action {
+    padding: 10px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    font-size: 13px;
+    transition: .2s;
+    box-shadow: 0 4px 0 var(--shadow);
+}
+
+.btn-action:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.btn-red {
+    background: linear-gradient(135deg, var(--pinterest-red), #ad081b);
+    color: white;
+}
+
+.btn-grey {
+    background: var(--input-bg);
+    color: var(--text);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--input-bg);
+    border: 2px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    transition: .2s;
+}
+
+.btn-icon:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+.pin-title { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+.pin-desc { color: var(--soft); line-height: 1.6; font-size: 14px; margin-bottom: 20px; }
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 0 var(--shadow);
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.close-btn {
+    position: absolute;
+    top: 20px; left: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    transition: .2s;
+}
+
+.close-btn:hover { background: rgba(0,0,0,0.7); }
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: var(--soft);
+    margin-top: 20px;
+    padding: 20px;
+    font-size: 12px;
+}
+
+.footer i { color: var(--pinterest-red); }
+
+/* RESPONSIVE HEADER */
+@media (max-width: 600px) {
+    .header { flex-wrap: wrap; gap: 10px; }
+    .header-center { order: 3; width: 100%; margin: 0; }
+    .search-wrapper { width: 100%; }
+    .stats { margin: 0 16px 16px; }
+    .gallery { padding: 0 16px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- BACKGROUND GLOW -->
+<div class="bg-glow">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-brands fa-pinterest"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Pintersert</h1>
+                <p>Pinterest Search</p>
+            </div>
+        </div>
+    </div>
+    <div class="header-center">
+        <div class="search-wrapper">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Cari gambar..."
+            >
+            <button class="search-btn" onclick="searchImages()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Cari
+            </button>
+        </div>
+    </div>
+    <div class="header-right">
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="icon"><i class="fa-brands fa-pinterest"></i></div>
+    <h1>Pintersert</h1>
+    <p>Cari inspirasi visual dari Pinterest. Ketik keyword, klik cari, dan temukan gambar favoritmu!</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat-box">
+        <i class="fa-solid fa-images"></i>
+        <h2>∞</h2>
+        <p>Hasil</p>
+    </div>
+    <div class="stat-box">
+        <i class="fa-solid fa-high-definition"></i>
+        <h2>HD</h2>
+        <p>Quality</p>
+    </div>
+    <div class="stat-box">
+        <i class="fa-solid fa-bolt"></i>
+        <h2>FAST</h2>
+        <p>Search</p>
+    </div>
+</div>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+    <i class="fa-solid fa-spinner"></i>
+    Mencari ide...
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="gallery"></div>
+
+<!-- MODAL -->
+<div id="pinModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">
+        <i class="fa-solid fa-xmark"></i>
+    </span>
+    <div class="modal-content">
+        <div class="modal-left">
+            <img id="modalImg" src="" alt="View">
+        </div>
+        <div class="modal-right">
+            <div class="modal-header">
+                <div class="btn-group">
+                    <button class="btn-icon" onclick="showMore()">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <button class="btn-action btn-grey" onclick="sharePin()">
+                        <i class="fa-solid fa-share-nodes"></i> Bagikan
+                    </button>
+                </div>
+                <button class="btn-action btn-red" onclick="downloadImg()">
+                    <i class="fa-solid fa-download"></i> Simpan
+                </button>
+            </div>
+            
+            <h1 id="modalTitle" class="pin-title">Visual Inspirasi</h1>
+            <p id="modalDesc" class="pin-desc">Dikembangkan oleh RevinzaDesigner untuk memberikan akses cepat ke berbagai inspirasi visual berkualitas tinggi.</p>
+
+            <div class="user-section">
+                <div class="avatar">
+                    <img src="https://files.catbox.moe/9u1xpa.jpg" alt="RevinzaDesigner">
+                </div>
+                <div>
+                    <div style="font-weight: bold; font-size: 16px;">RevinzaDesigner</div>
+                    <div style="font-size: 14px; color: var(--soft);">Web Developer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <i class="fa-solid fa-code"></i> RevinzaDesigner
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+
+let currentUrl = "";
+
+// ==================== TOAST NOTIFICATION ====================
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+
+    const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 5000);
+}
+
+// ==================== THEME ====================
+function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+}
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    const html = document.documentElement;
+
+    html.setAttribute('data-theme', savedTheme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+}
+
+// ==================== SEARCH IMAGES ====================
+async function searchImages() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (!query) {
+        showToast('Masukkan keyword pencarian!', 'error');
+        return;
+    }
+
+    const gallery = document.getElementById('gallery');
+    const loader = document.getElementById('loading');
+    gallery.innerHTML = '';
+    loader.style.display = 'block';
+
+    try {
+        const { data } = await axios.get("https://api.siputzx.my.id/api/s/pinterest", {
+            params: { query, type: "image" }
+        });
+
+        if (data.status && data.data.length > 0) {
+            data.data.forEach(item => {
+                if (item.image_url) {
+                    const card = document.createElement('div');
+                    card.className = 'pin-card';
+                    card.innerHTML = `
+                        <img src="${item.image_url}" loading="lazy" alt="${item.title || 'Pinterest Image'}">
+                        <div class="pin-overlay">
+                            <button class="pin-save-btn" onclick="event.stopPropagation(); downloadDirect('${item.image_url}')">
+                                <i class="fa-solid fa-download"></i> Simpan
+                            </button>
+                            <button class="pin-share-btn" onclick="event.stopPropagation(); shareDirect('${item.image_url}')">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(item.image_url, item.title);
+                    gallery.appendChild(card);
+                }
+            });
+            showToast(`${data.data.length} gambar ditemukan!`, 'success');
+        } else {
+            showToast('Tidak ada hasil ditemukan.', 'error');
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('Gagal mengambil data. Coba lagi!', 'error');
+    } finally {
+        loader.style.display = 'none';
+    }
+}
+
+// ==================== MODAL ====================
+function openModal(url, title) {
+    currentUrl = url;
+    document.getElementById('modalImg').src = url;
+    if (title) document.getElementById('modalTitle').textContent = title;
+    document.getElementById('pinModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('pinModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// ==================== DOWNLOAD ====================
+async function downloadImg() {
+    try {
+        const response = await fetch(currentUrl);
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pintersert.jpg';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        showToast('Gambar berhasil di-download!', 'success');
+    } catch (error) {
+        window.open(currentUrl, '_blank');
+    }
+}
+
+async function downloadDirect(url) {
+    try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = 'pintersert.jpg';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(blobUrl);
+        document.body.removeChild(a);
+        showToast('Gambar berhasil di-download!', 'success');
+    } catch (error) {
+        window.open(url, '_blank');
+    }
+}
+
+// ==================== SHARE ====================
+function sharePin() {
+    if (navigator.share) {
+        navigator.share({ title: 'Pintersert Image', url: currentUrl });
+    } else {
+        navigator.clipboard.writeText(currentUrl);
+        showToast('Link disalin ke clipboard!', 'success');
+    }
+}
+
+function shareDirect(url) {
+    if (navigator.share) {
+        navigator.share({ title: 'Pintersert Image', url: url });
+    } else {
+        navigator.clipboard.writeText(url);
+        showToast('Link disalin ke clipboard!', 'success');
+    }
+}
+
+function showMore() {
+    showToast('Fitur coming soon!', 'success');
+}
+
+// ==================== EVENT LISTENERS ====================
+window.onclick = (e) => {
+    if (e.target == document.getElementById('pinModal')) closeModal();
+};
+
+document.getElementById('searchInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchImages();
+});
+
+// INIT
+loadTheme();
+
+</script>
+
+</body>
+</html>

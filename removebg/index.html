@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RemoveBG Pro - RevinzaDesigner</title>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --text: #f8fafc;
+            --soft: #94a3b8;
+            --border: rgba(0,0,0,.3);
+            --shadow: rgba(0,0,0,.3);
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f5f0;
+            --card: #ffffff;
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --text: #1a1a1a;
+            --soft: #666666;
+            --border: rgba(0,0,0,.15);
+            --shadow: rgba(0,0,0,.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* CARDS GAYA DASHBOARD */
+        .card-upin {
+            background: var(--card);
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+        }
+
+        /* HEADER GAYA DASHBOARD */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,92,246,.3);
+        }
+
+        .brand-text h1 { font-size: 20px; font-weight: 800; }
+        .brand-text p { font-size: 12px; color: var(--soft); }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--shadow), 0 8px 20px var(--shadow);
+            transition: .2s;
+            text-decoration: none;
+        }
+
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 var(--shadow), 0 2px 5px var(--shadow);
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0,0,0,.3);
+            transition: .2s;
+        }
+
+        .theme-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 rgba(0,0,0,.3);
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0 15px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        /* WORKSPACE PANEL */
+        .processor-box {
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .input-wrapper {
+            margin-bottom: 18px;
+        }
+
+        .input-wrapper label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            text-transform: uppercase;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+        }
+
+        /* BUTTON PROCESS */
+        .btn-core {
+            width: 100%;
+            border: 2px solid var(--border);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--shadow);
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .btn-core:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--success), #059669);
+            margin-top: 14px;
+        }
+
+        /* LOADING STATUS */
+        .loading {
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        /* RESULT PREVIEW BOX AREA */
+        .result-box {
+            margin-top: 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 14px;
+            border-radius: 18px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .img-preview-wrapper {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), 
+                              linear-gradient(-45deg, #ccc 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #ccc 75%), 
+                              linear-gradient(-45deg, transparent 75%, #ccc 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+            background-color: #fff; /* Efek transparan catur */
+        }
+
+        [data-theme="dark"] .img-preview-wrapper {
+            background-image: linear-gradient(45deg, #2a354f 25%, transparent 25%), 
+                              linear-gradient(-45deg, #2a354f 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #2a354f 75%), 
+                              linear-gradient(-45deg, transparent 75%, #2a354f 75%);
+            background-color: #111827;
+        }
+
+        .result-box img {
+            width: 100%;
+            display: block;
+            object-fit: contain;
+            max-height: 400px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TOAST NOTIFIKASI GAYA DASHBOARD */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            z-index: 9999;
+            border: 2px solid var(--border);
+            box-shadow: 0 6px 20px var(--shadow);
+            animation: slideIn 0.3s ease-out;
+            text-align: center;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(-50%) translateY(0); opacity: 1; } to { transform: translateX(-50%) translateY(-20px); opacity: 0; } }
+
+        .footer {
+            text-align: center;
+            color: var(--soft);
+            margin-top: 45px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .footer b { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <!-- Header Gaya Dashboard -->
+    <div class="header">
+        <div class="header-left">
+            <a href="/" class="action-btn" title="Kembali ke Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>RevinzaDesigner</h1>
+                    <p>RemoveBG Pro AI</p>
+                </div>
+            </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Ganti Tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+
+    <!-- Main Content Workspace Wrapper -->
+    <div class="container">
+        
+        <div class="section-title"><i class="fa-solid fa-photo-film"></i> AI Background Remover</div>
+
+        <div class="processor-box card-upin">
+            
+            <div class="input-wrapper">
+                <label><i class="fa-solid fa-link"></i> URL Alamat Gambar</label>
+                <input type="text" id="url" placeholder="Tempel tautan / URL gambar di sini...">
+            </div>
+
+            <button class="btn-core btn-generate" onclick="process()">
+                <i class="fa-solid fa-gears"></i> PROSES SEKARANG
+            </button>
+
+            <!-- Loading Tracker Status -->
+            <div class="loading" id="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i> AI sedang memproses dan memotong latar gambar...
+            </div>
+
+            <!-- Area Output Preview Render Box -->
+            <div class="result-box" id="resultBox">
+                <div class="img-preview-wrapper">
+                    <img id="imgResult" alt="Hasil Pemrosesan AI">
+                </div>
+                <button class="btn-core btn-save" onclick="download()">
+                    <i class="fa-solid fa-circle-down"></i> SIMPAN GAMBAR (PNG)
+                </button>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Powered By <b>RevinzaDesigner</b>  
+        </div>
+    </div>
+
+    <script>
+        let blobUrl = "";
+        const loading = document.getElementById("loading");
+        const resultBox = document.getElementById("resultBox");
+        const img = document.getElementById("imgResult");
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+
+        async function process(){
+            const url = document.getElementById("url").value.trim();
+
+            if(!url){
+                showNotification("Masukkan URL gambar terlebih dahulu!", "⚠️");
+                return;
+            }
+
+            // Reset state preview lama jika ada
+            resultBox.style.display = "none";
+            loading.style.display = "block";
+            showNotification("Mengirim data ke AI Server...", "🚀");
+
+            try {
+                const res = await fetch("https://api.nexray.eu.cc/tools/removebg?url=" + encodeURIComponent(url));
+
+                if(!res.ok){
+                    throw new Error("Respon API bermasalah.");
+                }
+
+                const blob = await res.blob();
+                
+                // Bersihkan blob lama dari memori untuk mencegah memory leak
+                if(blobUrl) URL.revokeObjectURL(blobUrl);
+                
+                blobUrl = URL.createObjectURL(blob);
+
+                img.src = blobUrl;
+                resultBox.style.display = "block";
+                showNotification("Latar belakang berhasil dihapus!", "🎨");
+
+            } catch(e) {
+                showNotification("Gagal memproses gambar.", "❌");
+                alert("Gagal proses gambar: " + e.message);
+            } finally {
+                loading.style.display = "none";
+            }
+        }
+
+        function download(){
+            if(!blobUrl) return;
+
+            showNotification("Mengunduh berkas...", "📥");
+            const a = document.createElement("a");
+            a.href = blobUrl;
+            a.download = `ReyCloudDev-RemoveBG-${Date.now()}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Custom Toast Notification Engine
+        function showNotification(message, icon = "🚀") {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<span>${icon}</span> ${message}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        // Dark Light Theme Sync Engine
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = savedTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+    </script>
+</body>
+</html>
