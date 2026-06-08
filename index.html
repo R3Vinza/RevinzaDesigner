@@ -787,7 +787,7 @@ body{
             <p>Downloader, AI, Utility tools, dan layanan developer dalam satu website.</p>
             <div class="tag"><i class="fa-solid fa-sparkles"></i> RevinzaDesigner - Layanan Online</div>
         </div>
-        
+
         <div class="banner-slide" style="background:#0f172a;">
             <video class="video-bg" autoplay loop muted playsinline preload="auto">
                 <source src="https://files.catbox.moe/00xajd.mp4" type="video/mp4">
@@ -970,8 +970,8 @@ body{
             <div class="left"><i class="fa-brands fa-telegram" style="color:#0088cc;"></i><div><h3>Telegram</h3><p>Official Account</p></div></div>
             <i class="fa-solid fa-chevron-right" style="color:var(--soft);"></i>
         </a>
-        <a href="https://instagram.com/reycloud_dev" class="contact-item card-upin">
-            <div class="left"><i class="fa-brands fa-instagram" style="color:#E1306C;"></i><div><h3>Instagram</h3><p>@reycloud_dev</p></div></div>
+        <a href="https://instagram.com/Revinza" class="contact-item card-upin">
+            <div class="left"><i class="fa-brands fa-instagram" style="color:#E1306C;"></i><div><h3>Instagram</h3><p>@Revinza</p></div></div>
             <i class="fa-solid fa-chevron-right" style="color:var(--soft);"></i>
         </a>
     </div>
@@ -1034,12 +1034,12 @@ document.addEventListener('click', function(e) {
     const menu = document.getElementById('dropdownMenu');
     const menuBtns = ['menuBtn', 'menuBtn2', 'menuBtn3', 'menuBtn4'];
     let clickedBtn = false;
-    
+
     menuBtns.forEach(id => {
         const btn = document.getElementById(id);
         if (btn && btn.contains(e.target)) clickedBtn = true;
     });
-    
+
     if (!menu.contains(e.target) && !clickedBtn) {
         menu.classList.remove('show');
     }
@@ -1049,10 +1049,10 @@ function toggleTheme() {
     const html = document.documentElement;
     const currentTheme = html.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+
     html.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
-    
+
     document.querySelectorAll('[id^="themeIcon"]').forEach(icon => {
         icon.className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
     });
@@ -1137,17 +1137,17 @@ function loadTrack(i){
     isLoading = true;
     trackIndex = i;
     const track = playlist[i];
-    
+
     audio.pause();
     audio.src = track.src;
     audio.load();
-    
+
     document.getElementById('audioTitle').textContent = track.title;
     document.getElementById('audioArtist').textContent = track.artist;
-    
+
     const coverImg = document.querySelector('#audioCover img');
     if(coverImg && track.cover) coverImg.src = track.cover;
-    
+
     updateProgressBar(0);
     isLoading = false;
 }
@@ -1161,7 +1161,7 @@ function togglePlay(){
     if(isLoading) return;
     const icon = document.getElementById('playIcon');
     const playBtn = document.getElementById('playBtn');
-    
+
     if(isPlaying){
         audio.pause();
         isPlaying = false;
@@ -1188,7 +1188,7 @@ function nextTrack(){
     audio.pause(); isPlaying = false;
     document.getElementById('playIcon').className = 'fa-solid fa-play';
     document.getElementById('playBtn').style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
-    
+
     trackIndex = (trackIndex + 1) % playlist.length;
     loadTrack(trackIndex);
     setTimeout(() => { togglePlay(); }, 300);
@@ -1199,7 +1199,7 @@ function prevTrack(){
     audio.pause(); isPlaying = false;
     document.getElementById('playIcon').className = 'fa-solid fa-play';
     document.getElementById('playBtn').style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
-    
+
     trackIndex = (trackIndex - 1 + playlist.length) % playlist.length;
     loadTrack(trackIndex);
     setTimeout(() => { togglePlay(); }, 300);
@@ -1208,10 +1208,10 @@ function prevTrack(){
 function setVolume(val){
     const volume = val / 100;
     audio.volume = volume;
-    
+
     const slider = document.getElementById('volumeSlider');
     if(slider) slider.value = val;
-    
+
     const volIcon = document.getElementById('volIcon');
     if(volIcon) {
         volIcon.className = 'fa-solid';
