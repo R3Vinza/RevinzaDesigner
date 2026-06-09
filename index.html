@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -1132,7 +1132,7 @@ let isLoading = false;
 audio.preload = "metadata";
 audio.volume = 0.7;
 
-function loadTrack(i){
+function loadTrack(i, autoPlay = true){
     if(isLoading) return;
     isLoading = true;
     trackIndex = i;
@@ -1149,7 +1149,27 @@ function loadTrack(i){
     if(coverImg && track.cover) coverImg.src = track.cover;
 
     updateProgressBar(0);
-    isLoading = false;
+
+    // Auto play setelah track di-load
+    if(autoPlay) {
+        audio.addEventListener('canplaythrough', function onCanPlay() {
+            audio.removeEventListener('canplaythrough', onCanPlay);
+            const playPromise = audio.play();
+            if(playPromise !== undefined){
+                playPromise.then(() => {
+                    isPlaying = true;
+                    document.getElementById('playIcon').className = 'fa-solid fa-pause';
+                    document.getElementById('playBtn').style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                }).catch(() => {
+                    // Autoplay blocked, tunggu user interaction
+                    isPlaying = false;
+                });
+            }
+            isLoading = false;
+        }, { once: true });
+    } else {
+        isLoading = false;
+    }
 }
 
 function updateProgressBar(percent) {
@@ -1190,8 +1210,7 @@ function nextTrack(){
     document.getElementById('playBtn').style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
 
     trackIndex = (trackIndex + 1) % playlist.length;
-    loadTrack(trackIndex);
-    setTimeout(() => { togglePlay(); }, 300);
+    loadTrack(trackIndex, true); // autoPlay = true
 }
 
 function prevTrack(){
@@ -1201,8 +1220,7 @@ function prevTrack(){
     document.getElementById('playBtn').style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
 
     trackIndex = (trackIndex - 1 + playlist.length) % playlist.length;
-    loadTrack(trackIndex);
-    setTimeout(() => { togglePlay(); }, 300);
+    loadTrack(trackIndex, true); // autoPlay = true
 }
 
 function setVolume(val){
@@ -1244,7 +1262,8 @@ audio.addEventListener('ended', () => {
     document.getElementById('playIcon').className = 'fa-solid fa-play';
     document.getElementById('playBtn').style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
     updateProgressBar(0);
-    nextTrack();
+    trackIndex = (trackIndex + 1) % playlist.length;
+    loadTrack(trackIndex, true); // autoPlay next track
 });
 
 audio.addEventListener('error', () => {
@@ -1254,7 +1273,26 @@ audio.addEventListener('error', () => {
     setTimeout(() => nextTrack(), 1500);
 });
 
-loadTrack(0);
+// Auto play saat halaman dibuka - dengan handling autoplay policy browser
+function initAutoPlay() {
+    loadTrack(0, true);
+}
+
+// Coba autoplay langsung
+initAutoPlay();
+
+// Jika autoplay diblock, coba lagi setelah user interaction pertama
+document.addEventListener('click', function initOnClick() {
+    if(!isPlaying && audio.paused) {
+        audio.play().then(() => {
+            isPlaying = true;
+            document.getElementById('playIcon').className = 'fa-solid fa-pause';
+            document.getElementById('playBtn').style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+        }).catch(() => {});
+    }
+    document.removeEventListener('click', initOnClick);
+}, { once: true });
+
 loadTheme();
 loadVolume();
 </script>
