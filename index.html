@@ -1072,6 +1072,7 @@ function showPage(pageId, btn){
     document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));
     if(btn) btn.classList.add('active');
     window.scrollTo(0,0);
+    // Audio tetap jalan, tidak di-pause saat pindah halaman
 }
 
 let currentSlide = 0;
@@ -1298,4 +1299,5 @@ loadVolume();
 </script>
 
 </body>
-</html>
+</html
+>
